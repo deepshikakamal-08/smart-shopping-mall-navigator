@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Mall Navigator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="app-container">
+        <aside class="sidebar glass-panel">
+            <header>
+                <h1>Smart Navigator</h1>
+                <p>Plan your perfect shopping trip in style.</p>
+            </header>
+            
+            <form id="route-form">
+                <div class="form-group">
+                    <label>Select Stores</label>
+                    <div id="stores-container" class="checkbox-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm" class="glass-input">
+                        <option value="greedy">Greedy (Fastest)</option>
+                        <option value="dp">Dynamic Programming (Exact)</option>
+                        <option value="genetic">Genetic (Large lists)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="optimize_for">Optimize For</label>
+                    <select id="optimize_for" class="glass-input">
+                        <option value="distance">Shortest Distance</option>
+                        <option value="time">Least Time (Avoid Crowds)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary" id="btn-optimize">
+                    <span>Generate Route</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </form>
+
+            <div id="route-results" class="results-panel hidden">
+                <h3>Optimal Route</h3>
+                <div class="stats">
+                    <div class="stat-box">
+                        <span class="stat-val" id="res-distance">0</span>
+                        <span class="stat-label">Units</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val" id="res-time">0</span>
+                        <span class="stat-label">Mins</span>
+                    </div>
+                </div>
+                <div class="route-steps" id="route-steps">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </aside>
+
+        <main class="map-area glass-panel">
+            <div class="map-header">
+                <h2>Interactive Mall Map</h2>
+                <div class="status-indicator">
+                    <span class="dot"></span> Live Tracking
+                </div>
+            </div>
+            <div class="canvas-container" id="canvas-wrapper">
+                <canvas id="mall-map" width="800" height="600"></canvas>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
